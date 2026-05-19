@@ -2,6 +2,7 @@ import { motion } from "motion/react";
 import { Check } from "lucide-react";
 import { slideInLeft, slideInRight, staggerFast } from "@/lib/motion";
 import { SectionLabel } from "@/components/shared/SectionLabel";
+import { Link } from "@tanstack/react-router";
 
 const PLANS = [
   {
@@ -112,8 +113,9 @@ export function Pricing() {
                 ))}
               </motion.ul>
 
-              <a
-                href="/#book"
+              <Link
+                to="/"
+                hash="book"
                 className={`mt-10 inline-flex w-full sm:w-auto items-center justify-center rounded-full px-6 py-3 text-sm font-medium transition-all hover:scale-[1.03] active:scale-[0.97] ${
                   p.highlight
                     ? "bg-white text-brand-700 hover:bg-brand-50"
@@ -121,7 +123,7 @@ export function Pricing() {
                 }`}
               >
                 {p.cta}
-              </a>
+              </Link>
             </motion.article>
           ))}
         </div>

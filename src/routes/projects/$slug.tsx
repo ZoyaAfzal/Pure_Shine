@@ -1,4 +1,4 @@
-import { createFileRoute, useParams, useSearch } from "@tanstack/react-router";
+import { createFileRoute, useParams, useSearch, Link } from "@tanstack/react-router";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { ArrowLeft, Sparkles, CheckCircle2 } from "lucide-react";
@@ -38,9 +38,9 @@ function ProjectDetail() {
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
           <div className="absolute bottom-12 left-0 w-full px-6 md:px-12">
             <div className="max-w-7xl mx-auto">
-              <a href="/#portfolio" className="inline-flex items-center gap-2 text-white/80 hover:text-white mb-6 transition-colors">
+              <Link to="/" hash="portfolio" className="inline-flex items-center gap-2 text-white/80 hover:text-white mb-6 transition-colors">
                 <ArrowLeft className="h-4 w-4" /> Back to Portfolio
-              </a>
+              </Link>
               <p className="text-white/90 font-medium mb-2 uppercase tracking-widest text-sm">{category || "Project"}</p>
               <h1 className="font-display text-5xl md:text-7xl font-semibold capitalize text-white">
                 {title}
@@ -87,9 +87,9 @@ function ProjectDetail() {
                 ))}
               </ul>
             </div>
-            <a href="/#book" className="block w-full py-4 rounded-full bg-brand-600 text-center text-sm font-medium text-white hover:bg-brand-700 transition-colors">
+            <Link to="/" hash="book" className="block w-full py-4 rounded-full bg-brand-600 text-center text-sm font-medium text-white hover:bg-brand-700 transition-colors">
               Request this service
-            </a>
+            </Link>
           </aside>
         </div>
       </motion.article>

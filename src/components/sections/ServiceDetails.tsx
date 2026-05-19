@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { fadeUp } from "@/lib/motion";
 import { SectionLabel } from "@/components/shared/SectionLabel";
+import { Link } from "@tanstack/react-router";
 
 const SERVICE_DETAILS = [
   { id: "standard", title: "Standard Cleaning", desc: "Our standard cleaning covers all essential living areas. We focus on dusting, vacuuming, mopping, and surface sanitization to maintain a consistently clean environment for your family." },
@@ -32,9 +33,9 @@ export function ServiceDetails() {
                 {s.desc}
               </p>
               <div className="mt-8 pt-6 border-t border-brand-50">
-                <a href="/#book" className="text-brand-700 font-semibold text-sm hover:underline decoration-brand-400 underline-offset-4">
+                <Link to="/" hash="book" className="text-brand-700 font-semibold text-sm hover:underline decoration-brand-400 underline-offset-4">
                   Schedule this service
-                </a>
+                </Link>
               </div>
             </motion.div>
           ))}

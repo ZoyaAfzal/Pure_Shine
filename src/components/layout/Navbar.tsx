@@ -1,13 +1,14 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Leaf, Menu, X } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 
 const links = [
-  { label: "Home", href: "/" },
-  { label: "Services", href: "/#services" },
-  { label: "Portfolio", href: "/#portfolio" },
-  { label: "Pricing", href: "/#pricing" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Home", to: "/" as const },
+  { label: "Services", to: "/" as const, hash: "services" },
+  { label: "Portfolio", to: "/" as const, hash: "portfolio" },
+  { label: "Pricing", to: "/" as const, hash: "pricing" },
+  { label: "Contact", to: "/" as const, hash: "contact" },
 ];
 
 export function Navbar() {
@@ -33,34 +34,36 @@ export function Navbar() {
       }`}
     >
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-        <a href="/" className="flex items-center gap-2 text-brand-800">
+        <Link to="/" className="flex items-center gap-2 text-brand-800">
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-600">
             <Leaf className="h-4 w-4 text-white" />
           </span>
           <span className="font-display text-xl font-semibold tracking-tight text-brand-900">
             PureShine
           </span>
-        </a>
+        </Link>
 
         <ul className="hidden items-center gap-8 md:flex">
           {links.map((l) => (
-            <li key={l.href}>
-              <a
-                href={l.href}
+            <li key={l.label}>
+              <Link
+                to={l.to}
+                hash={l.hash}
                 className="story-link text-sm font-medium text-ink/80 hover:text-brand-700"
               >
                 {l.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
 
-        <a
-          href="/#book"
+        <Link
+          to="/"
+          hash="book"
           className="hidden md:inline-flex items-center justify-center rounded-full bg-brand-600 px-5 py-2.5 text-sm font-medium text-white transition-all hover:bg-brand-700 shadow-md hover:shadow-lg active:scale-[0.97]"
         >
           Get In Touch
-        </a>
+        </Link>
 
 
         <button
@@ -82,23 +85,25 @@ export function Navbar() {
           >
             <ul className="flex flex-col gap-1 px-6 py-4">
               {links.map((l) => (
-                <li key={l.href}>
-                  <a
+                <li key={l.label}>
+                  <Link
                     onClick={() => setOpen(false)}
-                    href={l.href}
+                    to={l.to}
+                    hash={l.hash}
                     className="block rounded-lg px-3 py-3 text-base font-medium hover:bg-muted"
                   >
                     {l.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
-              <a
+              <Link
                 onClick={() => setOpen(false)}
-                href="/#book"
+                to="/"
+                hash="book"
                 className="mt-2 inline-flex items-center justify-center rounded-full bg-brand-600 px-5 py-3 text-sm font-medium text-white"
               >
                 Get In Touch
-              </a>
+              </Link>
             </ul>
           </motion.div>
         )}

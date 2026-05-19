@@ -1,4 +1,4 @@
-import { createFileRoute, useParams, useSearch } from "@tanstack/react-router";
+import { createFileRoute, useParams, useSearch, Link } from "@tanstack/react-router";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { ArrowLeft, Sparkles, CheckCircle2 } from "lucide-react";
@@ -29,9 +29,9 @@ function ServiceDetail() {
       >
         <div className="relative h-[50vh] w-full bg-brand-50 flex items-center justify-center">
           <div className="max-w-7xl w-full px-6 text-center">
-            <a href="/#services" className="inline-flex items-center gap-2 text-brand-700 hover:text-brand-900 mb-6 transition-colors">
+            <Link to="/" hash="services" className="inline-flex items-center gap-2 text-brand-700 hover:text-brand-900 mb-6 transition-colors">
               <ArrowLeft className="h-4 w-4" /> Back to Services
-            </a>
+            </Link>
             <h1 className="font-display text-5xl md:text-6xl font-semibold capitalize text-brand-900">
               {displayTitle}
             </h1>
@@ -60,9 +60,9 @@ function ServiceDetail() {
           </section>
 
           <div className="mt-16 text-center">
-            <a href="/#book" className="inline-block py-4 px-10 rounded-full bg-brand-600 text-white font-medium hover:bg-brand-700 transition-colors">
+            <Link to="/" hash="book" className="inline-block py-4 px-10 rounded-full bg-brand-600 text-white font-medium hover:bg-brand-700 transition-colors">
               Request this service
-            </a>
+            </Link>
           </div>
         </div>
       </motion.article>
